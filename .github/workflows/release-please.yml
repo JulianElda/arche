@@ -197,7 +197,7 @@ jobs:
           go-version-file: packages/typos/go.mod
       # The dev shell's version (nixpkgs goreleaser). `just bump-toolchain`
       # doesn't touch this line, so bump it by hand when nixpkgs moves.
-      - run: go install github.com/goreleaser/goreleaser/v2@v2.17.1
+      - run: go install github.com/goreleaser/goreleaser/v2@v2.20.3
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
