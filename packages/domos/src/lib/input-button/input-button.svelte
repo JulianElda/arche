@@ -1,8 +1,9 @@
 <script lang="ts">
-  import InputField from "$lib/input-field/input-field.svelte";
-  import InputLabel from "$lib/input-label/input-label.svelte";
   import { clsx } from "clsx";
   import { twMerge } from "tailwind-merge";
+
+  import InputField from "#lib/input-field/input-field.svelte";
+  import InputLabel from "#lib/input-label/input-label.svelte";
 
   import type { InputButtonProps } from "./input-button.types.ts";
 

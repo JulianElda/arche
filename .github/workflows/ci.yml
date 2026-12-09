@@ -24,8 +24,9 @@ jobs:
           install-only: true
       - run: bun install --ignore-scripts --frozen-lockfile
       # `--ignore-scripts` skips domos's `prepare` (svelte-kit sync), so
-      # `.svelte-kit/tsconfig.json` is missing — and `packages/domos/tsconfig.json`
-      # extends it. Type-aware oxlint reads tsconfigs, so `lint` fails without this.
+      # `$app/tsconfig` (generated into packages/domos/node_modules/$app) is
+      # missing — and `packages/domos/tsconfig.json` extends it. Type-aware
+      # oxlint reads tsconfigs, so `lint` fails without this.
       - run: bunx svelte-kit sync
         working-directory: packages/domos
       - run: bun run format -- --check

@@ -1,7 +1,8 @@
 <script lang="ts">
-  import InputLabel from "$lib/input-label/input-label.svelte";
   import { clsx } from "clsx";
   import { twMerge } from "tailwind-merge";
+
+  import InputLabel from "#lib/input-label/input-label.svelte";
 
   import type { CheckboxProps } from "./checkbox.types.ts";
 
