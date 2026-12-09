@@ -10,7 +10,7 @@ const children = createRawSnippet(() => ({
 }));
 
 test("render elements", async () => {
-  const { getByRole, getByTestId, getByText } = render(Button, {
+  const { getByRole, getByTestId, getByText } = await render(Button, {
     props: { ...buttonPropsPrimary, children },
   });
   await expect
@@ -24,7 +24,7 @@ test("render elements", async () => {
 
 test("call onclick handler when clicked", async () => {
   const onclick = vi.fn<() => void>();
-  const { getByRole } = render(Button, {
+  const { getByRole } = await render(Button, {
     props: { ...buttonPropsPrimary, children, onclick },
   });
   await getByRole("button", { name: "Primary button" }).click();
@@ -33,7 +33,7 @@ test("call onclick handler when clicked", async () => {
 
 test("disabled button does not fire onclick", async () => {
   const onclick = vi.fn<() => void>();
-  const { getByRole } = render(Button, {
+  const { getByRole } = await render(Button, {
     props: { ...buttonPropsPrimary, children, disabled: true, onclick },
   });
   await expect
@@ -42,19 +42,19 @@ test("disabled button does not fire onclick", async () => {
 });
 
 test("defaults to primary variant", async () => {
-  const { getByRole } = render(Button, { props: { children } });
+  const { getByRole } = await render(Button, { props: { children } });
   await expect.element(getByRole("button")).toHaveClass("bg-primary-700");
 });
 
 test("forwards type attribute", async () => {
-  const { getByRole } = render(Button, {
+  const { getByRole } = await render(Button, {
     props: { ...buttonPropsPrimary, children, type: "submit" },
   });
   await expect.element(getByRole("button")).toHaveAttribute("type", "submit");
 });
 
 test("consumer class overrides conflicting base classes", async () => {
-  const { getByRole } = render(Button, {
+  const { getByRole } = await render(Button, {
     props: { ...buttonPropsPrimary, children, class: "p-8" },
   });
   await expect.element(getByRole("button")).toHaveClass("p-8");

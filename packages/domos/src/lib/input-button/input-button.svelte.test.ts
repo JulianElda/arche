@@ -5,9 +5,8 @@ import { render } from "vitest-browser-svelte";
 import InputButton from "./input-button.svelte";
 
 test("render elements", async () => {
-  const { getByLabelText, getByPlaceholder, getByRole, getByTestId } = render(
-    InputButton,
-    {
+  const { getByLabelText, getByPlaceholder, getByRole, getByTestId } =
+    await render(InputButton, {
       props: {
         buttonAriaLabel: "Submit input button",
         "data-testid": "test-input-button",
@@ -19,8 +18,7 @@ test("render elements", async () => {
         type: "text",
         value: "",
       },
-    },
-  );
+    });
   await expect.element(getByTestId("test-input-button")).toBeInTheDocument();
   await expect.element(getByLabelText("Test Input Button")).toBeInTheDocument();
   await expect.element(getByPlaceholder("Enter text...")).toBeInTheDocument();
@@ -32,7 +30,7 @@ test("render elements", async () => {
 
 test("calls onButtonClick when button is clicked", async () => {
   const onButtonClick = vi.fn<() => void>();
-  const { getByRole } = render(InputButton, {
+  const { getByRole } = await render(InputButton, {
     props: {
       buttonAriaLabel: "Submit",
       "data-testid": "test-input-button",

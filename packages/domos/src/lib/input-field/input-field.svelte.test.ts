@@ -10,9 +10,12 @@ import InputField from "./input-field.svelte";
 
 describe("type='text'", () => {
   test("render elements", async () => {
-    const { getByPlaceholder, getByRole, getByTestId } = render(InputField, {
-      props: { ...inputFieldProps1, placeholder: "Enter text..." },
-    });
+    const { getByPlaceholder, getByRole, getByTestId } = await render(
+      InputField,
+      {
+        props: { ...inputFieldProps1, placeholder: "Enter text..." },
+      },
+    );
     await expect
       .element(getByTestId(inputFieldProps1["data-testid"]!))
       .toBeInTheDocument();
@@ -22,7 +25,7 @@ describe("type='text'", () => {
 
   test("calls oninput handler when input changes", async () => {
     const oninput = vi.fn<(e: Event) => void>();
-    const { getByRole } = render(InputField, {
+    const { getByRole } = await render(InputField, {
       props: { ...inputFieldProps1, oninput, value: "" },
     });
     await getByRole("textbox").fill("test");
@@ -30,7 +33,7 @@ describe("type='text'", () => {
   });
 
   test("reflects typed value", async () => {
-    const { getByRole } = render(InputField, {
+    const { getByRole } = await render(InputField, {
       props: { ...inputFieldProps1, value: "" },
     });
     const input = getByRole("textbox");
@@ -39,7 +42,7 @@ describe("type='text'", () => {
   });
 
   test("updates when value prop changes", async () => {
-    const { getByRole, rerender } = render(InputField, {
+    const { getByRole, rerender } = await render(InputField, {
       props: { ...inputFieldProps1, value: "initial" },
     });
     const input = getByRole("textbox");
@@ -52,7 +55,7 @@ describe("type='text'", () => {
 
 describe("type='number'", () => {
   test("render elements", async () => {
-    const { getByRole, getByTestId } = render(InputField, {
+    const { getByRole, getByTestId } = await render(InputField, {
       props: inputFieldProps2,
     });
     await expect
@@ -62,7 +65,7 @@ describe("type='number'", () => {
   });
 
   test("reflects numeric input value", async () => {
-    const { getByRole } = render(InputField, {
+    const { getByRole } = await render(InputField, {
       props: { ...inputFieldProps2, value: "" },
     });
     const input = getByRole("spinbutton");
@@ -73,7 +76,7 @@ describe("type='number'", () => {
 
 describe("type='search'", () => {
   test("render elements", async () => {
-    const { getByRole, getByTestId } = render(InputField, {
+    const { getByRole, getByTestId } = await render(InputField, {
       props: inputFieldProps3,
     });
     await expect
@@ -84,7 +87,7 @@ describe("type='search'", () => {
 
   test("calls oninput handler when search query changes", async () => {
     const oninput = vi.fn<(e: Event) => void>();
-    const { getByRole } = render(InputField, {
+    const { getByRole } = await render(InputField, {
       props: { ...inputFieldProps3, oninput, value: "" },
     });
     await getByRole("searchbox").fill("test");
@@ -94,7 +97,7 @@ describe("type='search'", () => {
 
 describe("disabled prop", () => {
   test("input element has disabled attribute when disabled={true}", async () => {
-    const { getByTestId } = render(InputField, {
+    const { getByTestId } = await render(InputField, {
       props: { ...inputFieldProps1, disabled: true },
     });
     await expect
@@ -103,7 +106,7 @@ describe("disabled prop", () => {
   });
 
   test("input element does not have disabled attribute when disabled={false}", async () => {
-    const { getByTestId } = render(InputField, {
+    const { getByTestId } = await render(InputField, {
       props: { ...inputFieldProps1, disabled: false },
     });
     await expect
