@@ -5,7 +5,7 @@ import { inputSelectProps1 } from "./input-select.mocks.ts";
 import InputSelect from "./input-select.svelte";
 
 test("render elements", async () => {
-  const { getByLabelText, getByRole, getByTestId } = render(InputSelect, {
+  const { getByLabelText, getByRole, getByTestId } = await render(InputSelect, {
     props: inputSelectProps1,
   });
   await expect
@@ -26,7 +26,7 @@ test("render elements", async () => {
 
 test("calls input oninput handler when input changes", async () => {
   const oninput = vi.fn<(e: Event) => void>();
-  const { getByRole } = render(InputSelect, {
+  const { getByRole } = await render(InputSelect, {
     props: {
       ...inputSelectProps1,
       inputProps: { ...inputSelectProps1.inputProps, oninput, value: "" },
@@ -38,7 +38,7 @@ test("calls input oninput handler when input changes", async () => {
 
 test("calls select oninput handler when selection changes", async () => {
   const oninput = vi.fn<(e: Event) => void>();
-  const { getByRole } = render(InputSelect, {
+  const { getByRole } = await render(InputSelect, {
     props: {
       ...inputSelectProps1,
       selectProps: { ...inputSelectProps1.selectProps, oninput },

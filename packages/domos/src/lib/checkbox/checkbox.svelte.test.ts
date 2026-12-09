@@ -5,7 +5,7 @@ import { checkboxProps } from "./checkbox.mocks.ts";
 import Checkbox from "./checkbox.svelte";
 
 test("render checkbox element", async () => {
-  const { getByLabelText, getByRole, getByTestId, getByText } = render(
+  const { getByLabelText, getByRole, getByTestId, getByText } = await render(
     Checkbox,
     { props: checkboxProps },
   );
@@ -20,7 +20,7 @@ test("render checkbox element", async () => {
 
 test("calls onchange handler when clicked", async () => {
   const onchange = vi.fn<(e: Event) => void>();
-  const { getByRole } = render(Checkbox, {
+  const { getByRole } = await render(Checkbox, {
     props: { ...checkboxProps, checked: false, onchange },
   });
   await getByRole("checkbox").click();
@@ -28,13 +28,13 @@ test("calls onchange handler when clicked", async () => {
 });
 
 test("renders with checked state", async () => {
-  const { getByRole } = render(Checkbox, { props: checkboxProps });
+  const { getByRole } = await render(Checkbox, { props: checkboxProps });
   await expect.element(getByRole("checkbox")).toHaveProperty("checked", true);
 });
 
 describe("disabled prop", () => {
   test("checkbox element has disabled attribute when disabled={true}", async () => {
-    const { getByTestId } = render(Checkbox, {
+    const { getByTestId } = await render(Checkbox, {
       props: { ...checkboxProps, disabled: true },
     });
     await expect
@@ -43,7 +43,7 @@ describe("disabled prop", () => {
   });
 
   test("checkbox element does not have disabled attribute when disabled={false}", async () => {
-    const { getByTestId } = render(Checkbox, {
+    const { getByTestId } = await render(Checkbox, {
       props: { ...checkboxProps, disabled: false },
     });
     await expect

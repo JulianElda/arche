@@ -11,7 +11,7 @@ test("accepts and renders slot content", async () => {
     setup: () => {},
   }));
 
-  render(Card, {
+  await render(Card, {
     props: {
       children: testSnippet,
     },
@@ -25,7 +25,7 @@ test("consumer class overrides conflicting base classes", async () => {
     setup: () => {},
   }));
 
-  render(Card, {
+  await render(Card, {
     props: {
       children: testSnippet,
       class: "p-8",
