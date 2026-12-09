@@ -1,5 +1,5 @@
 <script module>
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/sveltekit";
   import { fn } from "storybook/test";
 
   import { selectProps1, selectProps2 } from "./select.mocks.ts";

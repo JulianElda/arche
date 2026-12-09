@@ -1,11 +1,7 @@
 import type { StorybookConfig } from "@storybook/sveltekit";
 
 const config: StorybookConfig = {
-  addons: [
-    "@storybook/addon-a11y",
-    "@storybook/addon-svelte-csf",
-    "@storybook/addon-themes",
-  ],
+  addons: ["@storybook/addon-a11y", "@storybook/addon-themes"],
   core: {
     disableTelemetry: true,
   },
