@@ -32,9 +32,9 @@
   "peerDependencies": {
     "eslint-plugin-perfectionist": "^5.10.0",
     "eslint-plugin-svelte": "^3.19.0",
-    "oxfmt": "^0.62.0",
-    "oxlint": "^1.77.0",
-    "oxlint-tsgolint": "^7.0.2001",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^6.0.0"
   },
   "peerDependenciesMeta": {
