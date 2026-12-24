@@ -9,6 +9,19 @@
 Language- and framework-specific conventions live in `.claude/rules/`, scoped by
 file extension so they load only when a matching file is in context.
 
+# Commits
+
+release-please only releases a package for a `fix`, a `feat` or a breaking change,
+so a `chore(deps)` commit that changes what a package ships stays unpublished, and
+out of the changelog, until some later commit triggers a release.
+
+- Commit changes to a package's `dependencies`, `peerDependencies` or shipped
+  source separately, as `fix(<package>)`, `feat(<package>)` or, if consumers can
+  break, `feat(<package>)!`.
+- Keep `chore(deps)` for dev tooling.
+- One package per releasable commit, and don't squash several together:
+  release-please bumps every package whose files a commit touches.
+
 # Commands
 
 `just` from the repo root, and `just` alone lists every recipe. The recipes wrap
