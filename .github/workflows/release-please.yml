@@ -36,18 +36,16 @@ jobs:
   # takes every downstream publish with it — while the other PRs still get
   # tagged and manifest-bumped. Those are then "released" forever with nothing
   # on the registry and no retry path, because `paths_released` only ever
-  # names them once. That is how @julianelda/typos-win32-x64 ended up stuck at
-  # 0.2.0 while its manifest entry and git tag said 1.0.0.
+  # names them once. One package ended up stuck at 0.2.0 that way while its
+  # manifest entry and git tag said 1.0.0.
   #
   # Diffing against the registry instead makes publishing converge: it is
-  # idempotent, order-independent (so a `typos` release PR merging before its
-  # platform ones self-corrects on the next run rather than shipping a version
-  # whose optionalDependencies don't exist), and it re-runs on every push to
-  # master, so a gap heals on its own. `if: always()` is what keeps a failed
-  # release-please job from disarming it, and the publish jobs need the same:
-  # an `if:` without a status function is implicitly `success() && …`, which
-  # checks every upstream job, release-please included. Run 42359145908 had
-  # `plan` succeed and both publish jobs skipped for exactly that reason.
+  # idempotent and it re-runs on every push to master, so a gap heals on its
+  # own. `if: always()` is what keeps a failed release-please job from disarming
+  # it, and the publish job needs the same: an `if:` without a status function
+  # is implicitly `success() && …`, which checks every upstream job,
+  # release-please included. Run 42359145908 had `plan` succeed and publishing
+  # skipped for exactly that reason.
   #
   # Every package is built from its release tag, never from the commit that
   # triggered the run. A gap is filled by whichever push comes next, and that
@@ -60,9 +58,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     outputs:
-      other: ${{ steps.plan.outputs.other }}
-      typos: ${{ steps.plan.outputs.typos }}
-      typos_tag: ${{ steps.plan.outputs.typos_tag }}
+      unpublished: ${{ steps.plan.outputs.unpublished }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - id: plan
@@ -130,25 +126,18 @@ jobs:
 
           all=$(printf '%s\n' "${missing[@]:-}" | jq -sc '.')
           echo "unpublished: $all"
-          {
-            echo "other=$(jq -c '[.[] | select(.path | startswith("packages/typos") | not)]' <<<"$all")"
-            echo "typos=$(jq -c '[.[] | select(.path | startswith("packages/typos")) | .path]' <<<"$all")"
-            # typos' packages share one version and, since #86, release from
-            # one combined PR, so their tags all point at the same commit and
-            # any of them will do.
-            echo "typos_tag=$(jq -r '[.[] | select(.path | startswith("packages/typos"))][0].tag // ""' <<<"$all")"
-          } >> "$GITHUB_OUTPUT"
+          echo "unpublished=$all" >> "$GITHUB_OUTPUT"
 
   publish:
     needs: plan
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.other != '[]' }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.unpublished != '[]' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     strategy:
       matrix:
-        include: ${{ fromJSON(needs.plan.outputs.other) }}
+        include: ${{ fromJSON(needs.plan.outputs.unpublished) }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -171,156 +160,3 @@ jobs:
           fi
       - name: Publish
         run: cd ${{ matrix.path }} && npm publish --access public
-
-  # typos' main package and its platform packages (packages/typos/npm/*) share
-  # one version (release-please-config.json links them) and release together
-  # from the combined release PR, but a failed publish can still leave any
-  # subset of them unpublished at a given moment.
-  # They must be split out of the generic per-path matrix above: the platform
-  # packages carry no binary of their own until `typos`' GoReleaser build
-  # produces one, and matrix jobs each get an isolated checkout, so that build
-  # has to run once and publish everything itself.
-  publish-typos:
-    needs: plan
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.typos != '[]' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-        with:
-          ref: ${{ needs.plan.outputs.typos_tag }}
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
-        with:
-          go-version-file: packages/typos/go.mod
-      # The dev shell's version (nixpkgs goreleaser). `just bump-toolchain`
-      # doesn't touch this line, so bump it by hand when nixpkgs moves.
-      - run: go install github.com/goreleaser/goreleaser/v2@v2.20.3
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
-      # Not --frozen-lockfile: bun.lock records every workspace package's
-      # version, and release PRs bump package.json without touching it, so a
-      # frozen install fails on exactly the commits that need publishing. PR
-      # CI still enforces a frozen lockfile.
-      - run: bun install
-      - name: Cross-compile every platform binary
-        run: cd packages/typos && bun run build:all
-      # Platform packages publish before the main package: its optional-
-      # Dependencies reference them by exact version, so they must exist on the
-      # registry first.
-      #
-      # Every package is attempted even if an earlier one fails, then the step
-      # fails with a summary. Piping `jq` into `while` (as this used to) aborts
-      # the whole loop at the first failure under `bash -e`, silently skipping
-      # the rest — and swallows a `jq` error entirely, since the pipeline's
-      # status is the loop's. The `jq` result is captured into a variable so
-      # `set -e` actually sees a failure there.
-      - name: Publish unpublished platform packages
-        shell: bash
-        run: |
-          set -euo pipefail
-          selected=$(jq -r '.[] | select(startswith("packages/typos/npm/"))' \
-            <<<'${{ needs.plan.outputs.typos }}')
-
-          dirs=()
-          while IFS= read -r line; do
-            [ -n "$line" ] && dirs+=("$line")
-          done <<<"$selected"
-
-          failed=()
-          for dir in ${dirs+"${dirs[@]}"}; do
-            echo "::group::npm publish $dir"
-            log=$(mktemp)
-            if (cd "$dir" && npm publish --access public) 2>&1 | tee "$log"; then
-              echo "published $dir"
-            elif grep -qiE 'EPUBLISHCONFLICT|cannot publish over' "$log"; then
-              # "Re-run failed jobs" replays this job against `plan`'s *cached*
-              # outputs, which still name every package the failed attempt
-              # already published — so a re-run would 403 on the first one and
-              # never reach the main package. Treating "this exact version is
-              # already there" as done is what makes a re-run a usable recovery
-              # path; publishing is meant to converge, not to demand a
-              # pristine starting state.
-              echo "already published $dir"
-            else
-              echo "FAILED $dir"
-              failed+=("$dir")
-            fi
-            rm -f "$log"
-            echo "::endgroup::"
-          done
-
-          if [ ${#failed[@]} -gt 0 ]; then
-            printf 'failed to publish: %s\n' "${failed[*]}" >&2
-            exit 1
-          fi
-      # `typos`' optionalDependencies pin every platform package to an exact
-      # version, so publishing it while any of those is absent ships a release
-      # that installs with no binary at all — they're *optional*, so npm skips
-      # them silently and the failure only surfaces at runtime. The step above
-      # covers packages released in this run; this covers the rest, which may
-      # have been released in an earlier run that failed to publish.
-      #
-      # Retried rather than checked once: a package published seconds ago in
-      # the step above is not necessarily visible on the registry yet.
-      #
-      # The budget is deliberately generous. npm returns 200 with a stale
-      # packument while the new version propagates across CDN edges, and that
-      # delay has a long tail: in run 35523182556, typos-darwin-arm64 took 48s
-      # while typos-darwin-x64 needed over 94s and blew a 50s budget, failing
-      # a release whose packages had all published correctly. Waiting is only
-      # ever paid when a package really is absent, since the loop breaks on
-      # the first success.
-      - name: Verify every platform package is on the registry
-        if: ${{ contains(fromJSON(needs.plan.outputs.typos), 'packages/typos') }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          attempts=30
-          deps=$(jq -r '.optionalDependencies | to_entries[] | "\(.key) \(.value)"' \
-            packages/typos/package.json)
-
-          missing=()
-          while read -r name version; do
-            [ -n "$name" ] || continue
-            encoded=${name//\//%2f}
-            body=$(mktemp)
-            found=""
-
-            for attempt in $(seq 1 "$attempts"); do
-              status=$(curl -sS -o "$body" -w '%{http_code}' \
-                -H 'Accept: application/vnd.npm.install-v1+json' \
-                -H 'Cache-Control: no-cache' \
-                "https://registry.npmjs.org/$encoded" || echo 000)
-
-              if [ "$status" = 200 ] && jq -e --arg v "$version" '.versions[$v]' "$body" >/dev/null; then
-                found=yes
-                break
-              fi
-
-              if [ "$attempt" -lt "$attempts" ]; then
-                echo "  $name@$version not visible yet (HTTP $status) — retrying in 10s [$attempt/$attempts]"
-                sleep 10
-              fi
-            done
-
-            rm -f "$body"
-            if [ -n "$found" ]; then
-              echo "  ok       $name@$version"
-            else
-              echo "  MISSING  $name@$version"
-              missing+=("$name@$version")
-            fi
-          done <<<"$deps"
-
-          if [ ${#missing[@]} -gt 0 ]; then
-            printf 'refusing to publish @julianelda/typos: not on registry: %s\n' "${missing[*]}" >&2
-            exit 1
-          fi
-      - name: Publish main package
-        if: ${{ contains(fromJSON(needs.plan.outputs.typos), 'packages/typos') }}
-        run: cd packages/typos && npm publish --access public

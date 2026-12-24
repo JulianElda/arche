@@ -15,9 +15,6 @@
           packages = with pkgs; [
             bun # packages/*, the monorepo runner
             nodejs # node_modules/.bin/{lefthook,nano-staged,commitlint,oxlint,oxfmt,vitest} are #!/usr/bin/env node
-            go # packages/typos
-            golangci-lint # v2 config in packages/typos/.golangci.yml, run by its `lint` script
-            goreleaser # packages/typos build + build:all
             just # the justfile at the repo root, this repo's entry point
           ];
 

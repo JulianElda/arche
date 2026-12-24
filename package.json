@@ -8,8 +8,7 @@
     "url": "git+https://github.com/JulianElda/arche.git"
   },
   "workspaces": [
-    "packages/*",
-    "packages/typos/npm/*"
+    "packages/*"
   ],
   "type": "module",
   "scripts": {
@@ -21,8 +20,7 @@
     "test": "bun run --filter='*' test"
   },
   "dependencies": {
-    "@julianelda/domos": "workspace:*",
-    "@julianelda/typos": "workspace:*"
+    "@julianelda/domos": "workspace:*"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

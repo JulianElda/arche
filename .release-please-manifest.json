@@ -2,11 +2,5 @@
   "packages/chroma": "1.0.0",
   "packages/domos": "4.0.1",
   "packages/lexis": "5.0.0",
-  "packages/scratchpad": "3.0.1",
-  "packages/typos": "1.2.0",
-  "packages/typos/npm/darwin-arm64": "1.2.0",
-  "packages/typos/npm/darwin-x64": "1.2.0",
-  "packages/typos/npm/linux-arm64": "1.2.0",
-  "packages/typos/npm/linux-x64": "1.2.0",
-  "packages/typos/npm/win32-x64": "1.2.0"
+  "packages/scratchpad": "3.0.1"
 }

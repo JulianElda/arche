@@ -24,12 +24,12 @@ lint:
 check:
     bun run check
 
-# Every package, including typos' goreleaser snapshot.
+# Every package that has a build script.
 build:
     bun run build
 
-# All three suites.
-test: test-domos test-scratchpad test-typos
+# Both suites.
+test: test-domos test-scratchpad
 
 # domos' browser-mode vitest.
 test-domos *ARGS:
@@ -38,10 +38,6 @@ test-domos *ARGS:
 # scratchpad's browser-mode vitest.
 test-scratchpad *ARGS:
     bun run --filter '@julianelda/scratchpad' test -- run {{ARGS}}
-
-# typos' go test.
-test-typos *ARGS:
-    bun run --filter '@julianelda/typos' test {{ARGS}}
 
 # Everything CI runs, in CI's order.
 ci: format-check lint check build test
@@ -61,10 +57,6 @@ storybook-domos:
 # scratchpad's storybook.
 storybook-scratchpad:
     bun run --filter '@julianelda/scratchpad' storybook
-
-# Build typos to ~/.local/bin/typos -- the binary the hooks run.
-typos-install:
-    bun run --filter '@julianelda/typos' build:local
 
 # Symlink each sisyphos skill into ~/.claude/skills.
 sisyphos-install:

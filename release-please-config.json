@@ -18,55 +18,12 @@
     "packages/scratchpad": {
       "release-type": "node",
       "package-name": "@julianelda/scratchpad"
-    },
-    "packages/typos": {
-      "release-type": "node",
-      "package-name": "@julianelda/typos",
-      "component": "typos"
-    },
-    "packages/typos/npm/darwin-arm64": {
-      "release-type": "node",
-      "package-name": "@julianelda/typos-darwin-arm64",
-      "component": "typos-darwin-arm64"
-    },
-    "packages/typos/npm/darwin-x64": {
-      "release-type": "node",
-      "package-name": "@julianelda/typos-darwin-x64",
-      "component": "typos-darwin-x64"
-    },
-    "packages/typos/npm/linux-arm64": {
-      "release-type": "node",
-      "package-name": "@julianelda/typos-linux-arm64",
-      "component": "typos-linux-arm64"
-    },
-    "packages/typos/npm/linux-x64": {
-      "release-type": "node",
-      "package-name": "@julianelda/typos-linux-x64",
-      "component": "typos-linux-x64"
-    },
-    "packages/typos/npm/win32-x64": {
-      "release-type": "node",
-      "package-name": "@julianelda/typos-win32-x64",
-      "component": "typos-win32-x64"
     }
   },
   "plugins": [
     {
       "type": "node-workspace",
       "merge": false
-    },
-    {
-      "type": "linked-versions",
-      "groupName": "typos",
-      "merge": true,
-      "components": [
-        "typos",
-        "typos-darwin-arm64",
-        "typos-darwin-x64",
-        "typos-linux-arm64",
-        "typos-linux-x64",
-        "typos-win32-x64"
-      ]
     }
   ]
 }
