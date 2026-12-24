@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/JulianElda/arche/compare/domos-v4.0.0...domos-v4.0.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **domos:** correct the install command ([c1e74aa](https://github.com/JulianElda/arche/commit/c1e74aa065aef9cc7d0fc2a1defefc60cf911967))
+
 ## [4.0.0](https://github.com/JulianElda/arche/compare/domos-v3.0.1...domos-v4.0.0) (2026-11-07)
 
 

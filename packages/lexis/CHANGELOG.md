@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.0.0](https://github.com/JulianElda/arche/compare/lexis-v4.0.0...lexis-v5.0.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* **lexis:** require oxfmt 0.84 and oxlint 1.99
+
+### Features
+
+* **lexis:** require oxfmt 0.84 and oxlint 1.99 ([5c3ccf8](https://github.com/JulianElda/arche/commit/5c3ccf8cf6899e72e609e5f8c9985609798d6023))
+
 ## [4.0.0](https://github.com/JulianElda/arche/compare/lexis-v3.5.3...lexis-v4.0.0) (2026-08-04)
 
 
