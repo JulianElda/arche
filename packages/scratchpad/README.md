@@ -12,7 +12,7 @@ React components and styles. Designed and developed by Julius Polar.
 Install from npm
 
 ```bash
-bun add @julianelda@scratchpad
+bun add @julianelda/scratchpad
 ```
 
 Add import and source in tailwind file
