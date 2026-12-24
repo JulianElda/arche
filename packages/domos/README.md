@@ -12,7 +12,7 @@ Svelte components and styles. Designed and developed by Julius Polar.
 Install from npm
 
 ```bash
-bun add @julianelda@domos
+bun add @julianelda/domos
 ```
 
 Add import and source in tailwind file
