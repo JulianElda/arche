@@ -18,21 +18,21 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "svelte": "./dist/index.js",
+  "main": "./dist/src/index.js",
+  "module": "./dist/src/index.js",
+  "types": "./dist/types/index.d.ts",
+  "svelte": "./dist/src/index.js",
   "imports": {
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*"
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "svelte": "./dist/index.js"
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js"
     },
-    "./tailwind": "./dist/tailwind.css",
-    "./background": "./dist/assets/background.css"
+    "./tailwind": "./dist/src/tailwind.css",
+    "./background": "./dist/src/assets/background.css"
   },
   "publishConfig": {
     "access": "public"
@@ -63,7 +63,7 @@
     "@storybook/sveltekit": "^11.1.0",
     "@sveltejs/kit": "^3.7.0",
     "@sveltejs/load-config": "^0.2.4",
-    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/package": "^4.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.20",
