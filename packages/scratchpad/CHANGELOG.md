@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/JulianElda/arche/compare/scratchpad-v3.0.0...scratchpad-v3.0.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **scratchpad:** correct the install command ([10edae5](https://github.com/JulianElda/arche/commit/10edae5e8356dbe7512a6303c4231b7b036bf57e))
+
 ## [3.0.0](https://github.com/JulianElda/arche/compare/scratchpad-v2.0.1...scratchpad-v3.0.0) (2026-11-07)
 
 
