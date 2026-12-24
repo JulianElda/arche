@@ -7,6 +7,13 @@
 
 My oxc rules.
 
+# Requirements
+
+- `oxfmt` 0.84
+- `oxlint` 1.99 or later
+- `oxlint-tsgolint` 7.1.2000 or later
+- `typescript` 6
+
 # oxlint Usage
 
 ```ts
