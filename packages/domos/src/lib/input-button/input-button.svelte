@@ -11,7 +11,7 @@
     buttonAriaLabel,
     class: className,
     hideLabel,
-    icon,
+    icon: Icon,
     id,
     label,
     onButtonClick,
@@ -36,9 +36,8 @@
     data-testid={id + "-button"}
     onclick={() => onButtonClick()}
     type="button">
-    {#if icon}
-      {@const Component = icon}
-      <Component />
+    {#if Icon}
+      <Icon />
     {/if}
   </button>
 </div>
