@@ -26,10 +26,8 @@
 
 <Story
   name="Primary"
-  args={{ buttonPropsPrimary, children }}>
-</Story>
+  args={{ buttonPropsPrimary, children }}></Story>
 
 <Story
   name="Secondary"
-  args={{ buttonPropsSecondary, children }}>
-</Story>
+  args={{ buttonPropsSecondary, children }}></Story>
