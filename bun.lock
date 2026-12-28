@@ -75,7 +75,6 @@
       "name": "@julianelda/lexis",
       "version": "5.0.0",
       "peerDependencies": {
-        "eslint-plugin-perfectionist": "^5.10.0",
         "eslint-plugin-svelte": "^3.19.0",
         "oxfmt": "^0.84.0",
         "oxlint": "^1.99.0",

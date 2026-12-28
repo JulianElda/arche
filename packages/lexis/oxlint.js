@@ -1,11 +1,8 @@
-import perfectionist from "eslint-plugin-perfectionist";
-
 export default {
   categories: {
     correctness: "error",
     perf: "error",
   },
-  jsPlugins: ["eslint-plugin-perfectionist"],
   overrides: [
     {
       // A bare `export {}` is the standard module marker in ambient
@@ -65,7 +62,6 @@ export default {
   plugins: ["typescript", "unicorn", "oxc", "vitest"],
   rules: {
     curly: ["error", "all"],
-    ...perfectionist.configs["recommended-natural"].rules,
     "typescript/consistent-type-imports": "error",
     "typescript/no-explicit-any": "error",
     "typescript/prefer-for-of": "error",
