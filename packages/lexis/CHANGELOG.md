@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.0.0](https://github.com/JulianElda/arche/compare/lexis-v5.0.0...lexis-v6.0.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* **lexis:** remove eslint-plugin-perfectionist
+
+### Features
+
+* **lexis:** remove eslint-plugin-perfectionist ([b03ee83](https://github.com/JulianElda/arche/commit/b03ee8354efe86887641ffc5b9bc792e9dbae018))
+
 ## [5.0.0](https://github.com/JulianElda/arche/compare/lexis-v4.0.0...lexis-v5.0.0) (2026-12-24)
 
 
